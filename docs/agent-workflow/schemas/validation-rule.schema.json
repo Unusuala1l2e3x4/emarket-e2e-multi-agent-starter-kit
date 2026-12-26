@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "eMarket validation rule catalog",
+  "type": "object",
+  "required": ["catalog_version", "guide", "rules"],
+  "properties": {
+    "catalog_version": {"type": "integer"},
+    "guide": {
+      "type": "object",
+      "required": ["title", "version", "markdown_path"],
+      "properties": {
+        "title": {"type": "string"},
+        "version": {"type": "string"},
+        "markdown_path": {"type": "string"},
+        "source_files": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "condition", "required_datapoints", "eligibility", "eligibility_reason", "source"],
+        "properties": {
+          "rule_id": {"type": "string"},
+          "source_rule_id": {"type": ["string", "null"]},
+          "tab": {"type": "string"},
+          "field_names": {"type": "array", "items": {"type": "string"}},
+          "condition": {"type": "string"},
+          "required_datapoints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "ui_sourced"],
+              "properties": {
+                "name": {"type": "string"},
+                "ui_source": {"type": ["string", "null"]},
+                "ui_sourced": {"type": "boolean"}
+              }
+            }
+          },
+          "eligibility": {"enum": ["UI_ONLY", "DB_DEPENDENT", "UNKNOWN"]},
+          "eligibility_reason": {"type": "string"},
+          "documented_expected": {
+            "type": "object",
+            "properties": {
+              "message": {"type": ["string", "null"]},
+              "severity": {"type": ["string", "null"]},
+              "action_outcome": {"type": ["string", "null"]},
+              "notes": {"type": ["string", "null"]}
+            }
+          },
+          "source": {
+            "type": "object",
+            "required": ["file"],
+            "properties": {
+              "file": {"type": "string"},
+              "heading": {"type": ["string", "null"]},
+              "page": {"type": ["integer", "null"]},
+              "table_or_row": {"type": ["string", "null"]}
+            }
+          },
+          "ambiguities": {"type": "array", "items": {"type": "string"}},
+          "evidence_status": {"enum": ["DOCUMENTED", "OBSERVED", "BOTH", "DISCREPANCY", "UNVERIFIED"]},
+          "related_observation_ids": {"type": "array", "items": {"type": "string"}},
+          "related_scenario_ids": {"type": "array", "items": {"type": "string"}},
+          "last_reviewed": {"type": ["string", "null"]}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}
