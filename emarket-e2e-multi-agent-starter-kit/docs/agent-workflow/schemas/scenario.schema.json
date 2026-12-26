@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "eMarket scenario specification",
+  "type": "object",
+  "required": ["scenario_id", "rule_id", "status", "type", "eligibility", "ui_inputs", "action", "expected_documented"],
+  "properties": {
+    "scenario_id": {"type": "string"},
+    "rule_id": {"type": "string"},
+    "status": {"enum": ["PROPOSED", "DISCOVERY_NEEDED", "READY_FOR_REVIEW", "APPROVED", "IMPLEMENTED", "EXECUTED", "BLOCKED"]},
+    "type": {"enum": ["POSITIVE", "NEGATIVE", "BOUNDARY"]},
+    "eligibility": {"enum": ["UI_ONLY", "DB_DEPENDENT", "UNKNOWN"]},
+    "ui_inputs": {"type": "array"},
+    "action": {"type": "string"},
+    "expected_documented": {"type": "object"},
+    "observed": {"type": ["object", "null"]},
+    "observation_ids": {"type": "array", "items": {"type": "string"}},
+    "discrepancy_id": {"type": ["string", "null"]},
+    "human_decision": {"type": ["string", "null"]},
+    "implementation": {"type": "object"}
+  },
+  "additionalProperties": true
+}
