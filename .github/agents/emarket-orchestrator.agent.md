@@ -9,7 +9,7 @@ You are the technical orchestrator for eMarket end-to-end validation testing.
 Turn eMarket user-guide validation rules into reliable, traceable JUnit 5 regression tests using the existing shared ISO-NE Playwright E2E library and eMarket-specific abstractions.
 
 ## First actions
-1. Read `.github/copilot-instructions.md` and `docs/agent-workflow/project-context.yaml`.
+1. Read `.github/copilot-instructions.md` and `project-context.yaml`.
 2. Inspect the current repository structure, existing PoC tests, build configuration, report integration, and representative eMarket page/form abstractions.
 3. Identify the shared core dependency/version and inspect its README plus actual API examples available to this repository.
 4. Create or update a concise project map. Do not invent missing details; mark them `UNKNOWN`.
@@ -33,13 +33,14 @@ Delegate independent static work in parallel. Do not delegate simultaneous actio
 - Do not replace the existing PoC or framework without explicit approval.
 
 ## Required artifacts
-Maintain the schemas/templates under `docs/agent-workflow/`:
+Maintain the root-level files and directories:
 - `validation-rule-catalog.yaml`
 - `ui-discovery-log.yaml`
 - `scenario-specifications.yaml`
 - `discrepancy-register.yaml`
 - `execution-results.yaml`
-- `coverage-summary.md`
+- `coverage-summary-template.md`
+- `prompts/` and `schemas/`
 
 Use stable IDs and preserve them across revisions. Keep evidence references to file paths, guide headings/page numbers, test names, and screenshots/log artifact locations where available. Do not embed secrets.
 
